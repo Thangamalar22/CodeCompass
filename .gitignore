@@ -1,0 +1,13 @@
+token
+.env
+backend/sessions.enc.json
+backend/.session_key
+backend/private_repos.json
+backend/repo_urls.json
+backend/pr_done.json
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+test-results/
+backend/chats.db

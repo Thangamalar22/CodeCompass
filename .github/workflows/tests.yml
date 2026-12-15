@@ -1,0 +1,19 @@
+name: Backend Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pytest httpx cryptography fastapi pydantic openai "psycopg[binary]" uvicorn tree-sitter
+      - name: Run tests
+        working-directory: backend
+        run: python -m pytest test -q
