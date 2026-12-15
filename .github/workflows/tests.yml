@@ -1,11 +1,12 @@
-name: Backend Tests
+name: Tests
 
 on:
   push:
   pull_request:
 
 jobs:
-  test:
+  backend:
+    name: Backend Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,7 +14,30 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install pytest httpx cryptography fastapi pydantic openai "psycopg[binary]" pgvector numpy python-multipart uvicorn tree-sitter tree-sitter-python tree-sitter-language-pack
+        run: pip install -r backend/requirements.txt
       - name: Run tests
         working-directory: backend
         run: python -m pytest test -q
+
+  frontend:
+    name: Frontend Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+      - name: Run unit tests
+        working-directory: frontend
+        run: npm test
+      - name: Build
+        working-directory: frontend
+        run: npm run build

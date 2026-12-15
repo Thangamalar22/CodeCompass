@@ -45,9 +45,11 @@ def test_kinds_are_counted_separately():
 
 def test_visitors_are_counted_separately():
     c = make_app()
+    c.cookies.set("cc_session", "a" * 20)
     for _ in range(ratelimit.LIMITS["ask"][0]):
-        c.post("/ask", cookies={"cc_session": "a" * 20})
-    assert c.post("/ask", cookies={"cc_session": "b" * 20}).status_code == 200
+        c.post("/ask")
+    c.cookies.set("cc_session", "b" * 20)
+    assert c.post("/ask").status_code == 200
 
 
 def test_can_be_switched_off(monkeypatch):

@@ -73,8 +73,7 @@ Activate the virtual environment:
 Install dependencies and start the API server:
 
 ```bash
-pip install -r ../requirements.txt
-pip install httpx cryptography openai pytest
+pip install -r requirements.txt
 uvicorn api:app --reload --port 8000
 ```
 
