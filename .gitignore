@@ -11,3 +11,6 @@ __pycache__/
 node_modules/
 test-results/
 backend/chats.db
+CodeCompass_*.docx
+CodeCompass_*.pptx
+CodeCompass_*.pdf
