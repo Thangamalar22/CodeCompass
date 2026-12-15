@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install pytest httpx cryptography fastapi pydantic openai "psycopg[binary]" uvicorn tree-sitter
+        run: pip install pytest httpx cryptography fastapi pydantic openai "psycopg[binary]" pgvector numpy python-multipart uvicorn tree-sitter tree-sitter-python tree-sitter-language-pack
       - name: Run tests
         working-directory: backend
         run: python -m pytest test -q
